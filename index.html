@@ -64,31 +64,31 @@
         // Prime "Vainqueur Mi-Saison" figée à la trêve estivale (après la Manche 13, Hongrie). Ne suit plus le classement live.
         const MI_SAISON_CHAMPION = "Ahmed";
 
-        // --- MOTEUR DE DONNÉES (MàJ GP Azerbaïdjan / Manche 17) ---
+        // --- MOTEUR DE DONNÉES (MàJ GP États-Unis / Manche 19) ---
         const rawData = [
-            { id: 1,  nom: "Ahmed",       statut: "🐠", saisons: 0, titres: 0, paypal: true, ligue: true, baseProba: 0.5,  surnom: "Touriste du Paddock",       points: 3891, budget: 123.7, usedBoosters: ['Limitless', 'NoNegative', 'FinalFix'],   whines: 0 },
-            { id: 2,  nom: "Flo",         statut: "🐬", saisons: 7, titres: 1, paypal: true, ligue: true, baseProba: 5.0,  surnom: "Vieux loup de mer",         points: 3361, budget: 118.1, usedBoosters: ['NoNegative', 'Limitless', '3X'],  whines: 2 },
-            { id: 3,  nom: "Simon",       statut: "🦈", saisons: 7, titres: 4, paypal: true, ligue: true, baseProba: 33.0, surnom: "L'Apex Predator",           points: 3749, budget: 130.0, usedBoosters: ['NoNegative', 'Limitless', 'Autopilot'],  whines: 2 },
-            { id: 4,  nom: "Valentin",    statut: "🐬", saisons: 2, titres: 1, paypal: true, ligue: true, baseProba: 20.0, surnom: "Le Prodige",                points: 3463, budget: 124.1, usedBoosters: ['NoNegative', 'Limitless', 'Autopilot'],  whines: 0 },
-            { id: 5,  nom: "Adri Collet", statut: "🐠", saisons: 0, titres: 0, paypal: true, ligue: true, baseProba: 3.0,  surnom: "Chicane Mobile",            points: 3642, budget: 124.3, usedBoosters: ['NoNegative', 'Autopilot', 'Wildcard', 'Limitless'], whines: 1 },
-            { id: 6,  nom: "Lucas",       statut: "🐠", saisons: 0, titres: 0, paypal: true, ligue: true, baseProba: 0.5,  surnom: "Le petit nouveau",          points: 3442, budget: 122.5, usedBoosters: ['NoNegative', 'FinalFix', 'Limitless', 'Autopilot'],  whines: 1 },
-            { id: 7,  nom: "Rémy",        statut: "🐠", saisons: 0, titres: 0, paypal: true, ligue: true, baseProba: 0.5,  surnom: "Rookie Error",              points: 3367, budget: 116.9, usedBoosters: ['3X'],                     whines: 0 },
-            { id: 8,  nom: "Pintu",       statut: "🐋", saisons: 6, titres: 0, paypal: true, ligue: true, baseProba: 8.0,  surnom: "Pneu Dur",                  points: 2979, budget: 125.9, usedBoosters: ['Limitless', 'Wildcard'],   whines: 2 },
-            { id: 9,  nom: "Marc",        statut: "🐠", saisons: 0, titres: 0, paypal: true, ligue: true, baseProba: 0.5,  surnom: "Rookie Tardif",             points: 3053, budget: 114.7, usedBoosters: ['NoNegative', 'Limitless', '3X'], whines: 2 },
-            { id: 10, nom: "Ti bordo",    statut: "🐳", saisons: 7, titres: 0, paypal: true, ligue: true, baseProba: 10.0, surnom: "Le Diesel",                 points: 3004, budget: 120.6, usedBoosters: ['Wildcard'],                whines: 1 },
-            { id: 11, nom: "Stéphane",    statut: "🐠", saisons: 0, titres: 0, paypal: true, ligue: true, baseProba: 0.5,  surnom: "En rodage",                 points: 2455, budget: 114.5, usedBoosters: ['3X'],                     whines: 0 },
-            { id: 12, nom: "Adams",       statut: "🐠", saisons: 0, titres: 0, paypal: true, ligue: true, baseProba: 2.0,  surnom: "Dans les graviers",         points: 2301, budget: 113.1, usedBoosters: ['3X', 'Limitless'],         whines: 0 },
-            { id: 13, nom: "Gus",         statut: "🐬", saisons: 7, titres: 1, paypal: true, ligue: true, baseProba: 15.0, surnom: "Aileron Mobile Activé",     points: 3166, budget: 129.3, usedBoosters: ['Wildcard', 'Limitless', 'Autopilot', 'NoNegative', '3X'],   whines: 4 },
-            { id: 14, nom: "Léo",         statut: "🐠", saisons: 0, titres: 0, paypal: true, ligue: true, baseProba: 1.0,  surnom: "Drapeau Bleu",              points: 3078, budget: 117.7, usedBoosters: ['Limitless', 'NoNegative'],  whines: 0 },
-            { id: 15, nom: "Johan",       statut: "🐠", saisons: 0, titres: 0, paypal: true, ligue: true, baseProba: 0.5,  surnom: "Dans le mur de la pitlane", points: 2329, budget: 111.1, usedBoosters: [],                          whines: 1 },
+            { id: 1, nom: "Ahmed", statut: "🐠", saisons: 0, titres: 0, paypal: true, ligue: true, baseProba: 0.5, surnom: "Touriste du Paddock", points: 4641, budget: 130.9, usedBoosters: ['Limitless', 'NoNegative', 'FinalFix'], whines: 0 },
+            { id: 2, nom: "Flo", statut: "🐬", saisons: 7, titres: 1, paypal: true, ligue: true, baseProba: 5.0, surnom: "Vieux loup de mer", points: 4040, budget: 121.6, usedBoosters: ['NoNegative', 'Limitless', '3X'], whines: 2 },
+            { id: 3, nom: "Simon", statut: "🦈", saisons: 7, titres: 4, paypal: true, ligue: true, baseProba: 33.0, surnom: "L'Apex Predator", points: 4520, budget: 138.4, usedBoosters: ['NoNegative', 'Limitless', 'Autopilot', 'Wildcard'], whines: 2 },
+            { id: 4, nom: "Valentin", statut: "🐬", saisons: 2, titres: 1, paypal: true, ligue: true, baseProba: 20.0, surnom: "Le Prodige", points: 4070, budget: 129.4, usedBoosters: ['NoNegative', 'Limitless', 'Autopilot'], whines: 0 },
+            { id: 5, nom: "Adri Collet", statut: "🐠", saisons: 0, titres: 0, paypal: true, ligue: true, baseProba: 3.0, surnom: "Chicane Mobile", points: 4402, budget: 131.0, usedBoosters: ['NoNegative', 'Autopilot', 'Wildcard', 'Limitless'], whines: 1 },
+            { id: 6, nom: "Lucas", statut: "🐠", saisons: 0, titres: 0, paypal: true, ligue: true, baseProba: 0.5, surnom: "Le petit nouveau", points: 4205, budget: 128.2, usedBoosters: ['NoNegative', 'FinalFix', 'Limitless', 'Autopilot'], whines: 1 },
+            { id: 7, nom: "Rémy", statut: "🐠", saisons: 0, titres: 0, paypal: true, ligue: true, baseProba: 0.5, surnom: "Rookie Error", points: 3995, budget: 119.1, usedBoosters: ['3X'], whines: 0 },
+            { id: 8, nom: "Pintu", statut: "🐋", saisons: 6, titres: 0, paypal: true, ligue: true, baseProba: 8.0, surnom: "Pneu Dur", points: 3461, budget: 136.1, usedBoosters: ['Limitless', 'Wildcard'], whines: 2 },
+            { id: 9, nom: "Marc", statut: "🐠", saisons: 0, titres: 0, paypal: true, ligue: true, baseProba: 0.5, surnom: "Rookie Tardif", points: 3586, budget: 119.5, usedBoosters: ['NoNegative', 'Limitless', '3X', 'Wildcard'], whines: 2 },
+            { id: 10, nom: "Ti bordo", statut: "🐳", saisons: 7, titres: 0, paypal: true, ligue: true, baseProba: 10.0, surnom: "Le Diesel", points: 3495, budget: 122.7, usedBoosters: ['Wildcard', 'NoNegative', 'Autopilot'], whines: 1 },
+            { id: 11, nom: "Stéphane", statut: "🐠", saisons: 0, titres: 0, paypal: true, ligue: true, baseProba: 0.5, surnom: "En rodage", points: 2880, budget: 114.6, usedBoosters: ['3X'], whines: 0 },
+            { id: 12, nom: "Adams", statut: "🐠", saisons: 0, titres: 0, paypal: true, ligue: true, baseProba: 2.0, surnom: "Dans les graviers", points: 2866, budget: 118.4, usedBoosters: ['3X', 'Limitless'], whines: 0 },
+            { id: 13, nom: "Gus", statut: "🐬", saisons: 7, titres: 1, paypal: true, ligue: true, baseProba: 15.0, surnom: "Aileron Mobile Activé", points: 3903, budget: 138.3, usedBoosters: ['Wildcard', 'Limitless', 'Autopilot', 'NoNegative', '3X'], whines: 4 },
+            { id: 14, nom: "Léo", statut: "🐠", saisons: 0, titres: 0, paypal: true, ligue: true, baseProba: 1.0, surnom: "Drapeau Bleu", points: 3763, budget: 120.7, usedBoosters: ['Limitless', 'NoNegative'], whines: 0 },
+            { id: 15, nom: "Johan", statut: "🐠", saisons: 0, titres: 0, paypal: true, ligue: true, baseProba: 0.5, surnom: "Dans le mur de la pitlane", points: 3168, budget: 117.3, usedBoosters: ['Limitless'], whines: 1 },
         ];
 
         // Paramètres de saison (2 manches annulées : R4 Bahreïn, R5 Arabie Saoudite)
-        const MANCHE_ACTUELLE = 17;      // dernière manche disputée (pilote la jauge du header)
-        const COURSES_DISPUTEES = 15;    // manches réellement courues
+        const MANCHE_ACTUELLE = 19;      // dernière manche disputée (pilote la jauge du header)
+        const COURSES_DISPUTEES = 17;    // manches réellement courues
         const COURSES_TOTALES = 22;      // 24 - 2 annulées
 
-        // --- PARAMÈTRES DU MODÈLE DE PRONOSTICS (v3 Monte-Carlo, Manche 17) ---
+        // --- PARAMÈTRES DU MODÈLE DE PRONOSTICS (v3 Monte-Carlo, Manche 19) ---
         // Gain moyen estimé (pts) quand un jeton est joué. Sert à 2 choses :
         //  - retirer des points déjà marqués le "coup de pouce" des jetons consommés (forme réelle)
         //  - créditer le potentiel des jetons encore en stock
@@ -103,29 +103,29 @@
         };
 
         const f1Standings = [
-            { pos: 1,  driver: "K. Antonelli",  team: "Mercedes",        points: 302, wins: 7, podiums: 10 },
-            { pos: 2,  driver: "G. Russell",    team: "Mercedes",        points: 236, wins: 2, podiums: 7 },
-            { pos: 3,  driver: "L. Hamilton",   team: "Ferrari",         points: 199, wins: 1, podiums: 5 },
-            { pos: 4,  driver: "L. Norris",     team: "McLaren",         points: 186, wins: 2, podiums: 5 },
-            { pos: 5,  driver: "C. Leclerc",    team: "Ferrari",         points: 179, wins: 1, podiums: 5 },
-            { pos: 6,  driver: "M. Verstappen", team: "Red Bull Racing", points: 163, wins: 0, podiums: 5 },
-            { pos: 7,  driver: "O. Piastri",    team: "McLaren",         points: 120, wins: 0, podiums: 2 },
-            { pos: 8,  driver: "I. Hadjar",     team: "Red Bull Racing", points: 86,  wins: 0, podiums: 1 },
-            { pos: 9,  driver: "L. Lawson",     team: "Racing Bulls",    points: 59,  wins: 0, podiums: 0 },
-            { pos: 10, driver: "P. Gasly",      team: "Alpine",          points: 41,  wins: 0, podiums: 0 },
-            { pos: 11, driver: "A. Lindblad",   team: "Racing Bulls",    points: 37,  wins: 0, podiums: 0 },
-            { pos: 12, driver: "F. Colapinto",  team: "Alpine",          points: 27,  wins: 0, podiums: 0 },
-            { pos: 13, driver: "O. Bearman",    team: "Haas F1 Team",    points: 20,  wins: 0, podiums: 0 },
-            { pos: 14, driver: "G. Bortoleto",  team: "Audi",            points: 10,  wins: 0, podiums: 0 },
-            { pos: 15, driver: "N. Hulkenberg", team: "Audi",            points: 7,   wins: 0, podiums: 0 },
-            { pos: 16, driver: "E. Ocon",       team: "Haas F1 Team",    points: 7,   wins: 0, podiums: 0 },
-            { pos: 17, driver: "C. Sainz",      team: "Williams",        points: 7,   wins: 0, podiums: 0 },
-            { pos: 18, driver: "A. Albon",      team: "Williams",        points: 5,   wins: 0, podiums: 0 },
-            { pos: 19, driver: "F. Alonso",     team: "Aston Martin",    points: 3,   wins: 0, podiums: 0 },
-            { pos: 20, driver: "Y. Tsunoda",    team: "Racing Bulls",    points: 1,   wins: 0, podiums: 0 },
-            { pos: 21, driver: "L. Stroll",     team: "Aston Martin",    points: 0,   wins: 0, podiums: 0 },
-            { pos: 22, driver: "V. Bottas",     team: "Cadillac",        points: 0,   wins: 0, podiums: 0 },
-            { pos: 23, driver: "S. Perez",      team: "Cadillac",        points: 0,   wins: 0, podiums: 0 },
+            { pos: 1, driver: "K. Antonelli", team: "Mercedes", points: 365, wins: 9, podiums: 15 },
+            { pos: 2, driver: "G. Russell", team: "Mercedes", points: 242, wins: 3, podiums: 8 },
+            { pos: 3, driver: "L. Hamilton", team: "Ferrari", points: 241, wins: 1, podiums: 6 },
+            { pos: 4, driver: "M. Verstappen", team: "Red Bull Racing", points: 236, wins: 2, podiums: 10 },
+            { pos: 5, driver: "C. Leclerc", team: "Ferrari", points: 233, wins: 1, podiums: 6 },
+            { pos: 6, driver: "L. Norris", team: "McLaren", points: 211, wins: 2, podiums: 5 },
+            { pos: 7, driver: "O. Piastri", team: "McLaren", points: 144, wins: 0, podiums: 2 },
+            { pos: 8, driver: "I. Hadjar", team: "Red Bull Racing", points: 105, wins: 0, podiums: 2 },
+            { pos: 9, driver: "L. Lawson", team: "Racing Bulls", points: 77, wins: 0, podiums: 0 },
+            { pos: 10, driver: "P. Gasly", team: "Alpine", points: 42, wins: 0, podiums: 0 },
+            { pos: 11, driver: "A. Lindblad", team: "Racing Bulls", points: 38, wins: 0, podiums: 0 },
+            { pos: 12, driver: "F. Colapinto", team: "Alpine", points: 27, wins: 0, podiums: 0 },
+            { pos: 13, driver: "O. Bearman", team: "Haas F1 Team", points: 23, wins: 0, podiums: 0 },
+            { pos: 14, driver: "N. Hulkenberg", team: "Audi", points: 13, wins: 0, podiums: 0 },
+            { pos: 15, driver: "G. Bortoleto", team: "Audi", points: 10, wins: 0, podiums: 0 },
+            { pos: 16, driver: "E. Ocon", team: "Haas F1 Team", points: 7, wins: 0, podiums: 0 },
+            { pos: 17, driver: "F. Alonso", team: "Aston Martin", points: 7, wins: 0, podiums: 0 },
+            { pos: 18, driver: "C. Sainz", team: "Williams", points: 7, wins: 0, podiums: 0 },
+            { pos: 19, driver: "A. Albon", team: "Williams", points: 5, wins: 0, podiums: 0 },
+            { pos: 20, driver: "Y. Tsunoda", team: "Racing Bulls", points: 1, wins: 0, podiums: 0 },
+            { pos: 21, driver: "L. Stroll", team: "Aston Martin", points: 0, wins: 0, podiums: 0 },
+            { pos: 22, driver: "V. Bottas", team: "Cadillac", points: 0, wins: 0, podiums: 0 },
+            { pos: 23, driver: "S. Perez", team: "Cadillac", points: 0, wins: 0, podiums: 0 },
         ];
 
         const getTeamColor = (team) => {
@@ -159,17 +159,18 @@
         };
 
         const paddockNews = [
-            { time: "GP Azerbaïdjan", type: "exploit", text: "Russell mène de bout en bout à Bakou, mais deux Safety Cars effacent ses 11 secondes d'avance et son turbo le lâche dans le dernier tour. Verstappen échoue à 0,196s ! Hadjar complète un double podium Red Bull. La victoire la plus stressante de l'année pour George." },
-            { time: "Carnage à Bakou", type: "drama", text: "Au restart, Colapinto rate son freinage, harponne Gasly qui embarque Norris : McLaren et Alpine rentrent à pied. Piastri, 3e, bloque ses roues et finit 14e. Albon, Bottas et les deux Aston Martin abandonnent aussi. Dimanche noir pour les propriétaires de McLaren en Fantasy." },
-            { time: "Rattrapage Monza & Madrid", type: "exploit", text: "Pendant que le dashboard faisait la sieste, Antonelli a gagné à Monza en partant 19e (!), puis à Madrid devant Verstappen et Norris, poleman trahi par un arrêt de 7 secondes sous VSC. 7 victoires cette saison pour le Kid de Bologne." },
-            { time: "Championnat F1", type: "drama", text: "Antonelli limite la casse à Bakou (16e sur la grille, 5e à l'arrivée) et garde 66 pts d'avance sur Russell (302 contre 236). Hamilton (199), Norris (186) et Leclerc (179) décrochent. L'homme en forme s'appelle Verstappen : 3 podiums d'affilée, 51 pts en trois courses." },
-            { time: "Fantasy du GP", type: "exploit", text: "Coup de tonnerre à Bakou : Degenerate Racing (Gus) signe le meilleur score du week-end avec 346 pts, 94 de plus que Simon (252). Lucas (236) et Canada Dry Racing (228) suivent, Ahmed se contente de 211. Le pleureur en chef a enfin séché ses larmes." },
-            { time: "Classement Box Box", type: "exploit", text: "Ahmed passe la barre des 3800 (3891) et garde 142 pts sur Simon (3749). Adri Collet tient la 3e place (3642). Derrière, Valentin bondit de la 7e à la 4e place (3463) et Rémy grimpe 6e. Chute libre pour Pintu : 6e après Zandvoort, 12e aujourd'hui avec seulement 265 pts en trois GP." },
-            { time: "Finance & Gros Sous", type: "exploit", text: "Simon franchit le cap symbolique des 130 M€, mais Gus lui colle au train à 129,3 M€ : la prime de 30 € du plus gros budget se joue à 700 000 €. Pintu (125,9 M€) complète le podium financier, Johan ferme la marche à 111,1 M€." },
-            { time: "Alerte Stratégie", type: "drama", text: "Vague d'Autopilot : Simon, Valentin et Lucas l'ont tous dégainé. Gus a vidé le chargeur (No Negative + 3X) et n'a plus que son Final Fix. À l'inverse, Rémy et Ti bordo gardent 5 jetons en réserve. Johan, lui, n'a toujours rien joué : 6 jetons pour 7 courses, plus le droit de rater une fenêtre." },
-            { time: "Le Simulateur", type: "rookie", text: "Nouveau moteur de pronostics : 20 000 fins de saison simulées à partir des points, des budgets et des jetons restants. Verdict : Ahmed 71,1 % de chances de titre, Simon 24,9 %, Adri Collet 3,7 %. Pour tous les autres, il faudra un miracle ou un Limitless très bien placé." },
-            { time: "Bureau des Pleurs", type: "drama", text: "Aucune nouvelle whine en trois GP : Gus reste le patron du Mur des Pleureuses avec 4 unités, devant Simon, Flo, Marc et Pintu (2 chacun). Un silence radio suspect. Le calme avant la tempête de Singapour ?" },
-            { time: "Prochain arrêt : Singapour", type: "info", text: "Manche 18 sous les projecteurs de Marina Bay, du 9 au 11 octobre, en format Sprint. Trois sessions à points : c'est LE week-end pour sortir un 3X. Verrouillage des équipes avant le Sprint Shootout, attention au décalage horaire." }
+            { time: "GP des États-Unis", type: "exploit", text: "Antonelli s'impose à Austin depuis la pole, devant Leclerc et Verstappen : 9e victoire de la saison pour le Kid de Bologne. Hamilton (4e) et Norris (5e) suivent, Russell n'est que 8e après une pénalité de 5 secondes. Et au Mexique, une 9e place suffira à Kimi pour être sacré." },
+            { time: "Championnat F1", type: "drama", text: "Antonelli 365 pts, Russell 242, Hamilton 241, Verstappen 236, Leclerc 233. Verstappen, Leclerc et Norris sont hors course pour le titre, Russell et Hamilton n'ont plus qu'un espoir mathématique : 123 pts de retard, 125 en jeu. Chez les constructeurs, Mercedes (607) écrase Ferrari (474), et McLaren et Red Bull sont à égalité parfaite à 355." },
+            { time: "Fantasy du GP", type: "exploit", text: "Radio Check Racing (Johan) explose le compteur à Austin avec 322 pts : Leclerc, Antonelli, Verstappen, Hamilton, Norris et les écuries Ferrari et Mercedes, soit le top 5 de la course et le doublé des meilleures écuries. Ça ressemble furieusement à un Limitless. Lucas (266) et Simon (257) complètent le podium, Gus (247) est 4e, Ahmed (228) 7e. Pintu ferme la marche avec 92 pts." },
+            { time: "Jumeaux d'Austin", type: "drama", text: "Simon et Gus ont aligné exactement la même équipe à Austin : Verstappen, Leclerc, Lawson, Hülkenberg, Alonso, plus Red Bull et Ferrari. Résultat : 257 contre 247. Dix points d'écart pour deux équipes identiques : DRS Boost, transfert de trop ou simple hasard ? L'enquête de la FIA est en cours." },
+            { time: "Mania Hülkenberg", type: "rookie", text: "Hülkenberg a fini 11e (0 pt) mais figurait dans 10 équipes sur 15 : Lucas, Simon, Gus, Léo, Ahmed, Flo, Marc, Adams, Pintu et Canada Dry Racing. Seuls cinq joueurs ont résisté à l'appel du Hulk." },
+            { time: "Rattrapage Singapour", type: "exploit", text: "Pendant que le dashboard révisait ses cartes, Verstappen faisait le doublé à Marina Bay : victoire au Sprint puis en course, devant Leclerc et Antonelli. Russell, en première ligne, s'est crashé dès le premier tour du Sprint, et Norris et Piastri se sont touchés dans le dernier tour. Dimanche noir pour les propriétaires de McLaren." },
+            { time: "Classement Box Box", type: "exploit", text: "Ahmed (4641) gagne 750 pts en deux GP, mais l'avance de Simon (4520) fond à 121 pts (142 à Bakou). Adri Collet garde le dernier strapontin du podium (4402). Lucas passe 4e (4205), Valentin glisse 5e (4070), Flo double Rémy pour la 6e place, et Johan gagne 839 pts en deux GP : la plus grosse progression de la ligue." },
+            { time: "Finance & Gros Sous", type: "exploit", text: "Thriller du plus gros budget : Simon (138,4 M€) devance Gus (138,3 M€) de 100 000 € seulement. Pintu (136,1 M€) rôde en embuscade, Adri Collet (131 M€) et Ahmed (130,9 M€) suivent. Stéphane ferme la marche à 114,6 M€. Les 30 € se jouent à la virgule près." },
+            { time: "Alerte Stratégie", type: "drama", text: "Simon et Marc ont sorti leur Wildcard, Ti bordo a dégainé No Negative et Autopilot, Johan son Limitless. Gus n'a plus que son Final Fix. À l'inverse, Rémy, Johan et Stéphane ont encore 5 jetons pour 5 courses : un jeton par week-end jusqu'à Abu Dhabi, sans aucun droit à l'erreur." },
+            { time: "Le Simulateur", type: "rookie", text: "20 000 fins de saison simulées sur les 5 courses restantes. Verdict : Ahmed 73,1 % de chances de titre (71,1 % à Bakou), Simon 23,8 %, Adri Collet 3,1 %. Tous les autres sont à 0 %, il faudra un miracle. Pour la 3e place, Lucas garde 9,5 % de chances de top 3." },
+            { time: "Bureau des Pleurs", type: "drama", text: "Compteur inchangé depuis Bakou : Gus reste le patron du Mur des Pleureuses avec 4 unités, devant Simon, Flo, Marc et Pintu (2 chacun). Un silence radio suspect à cinq courses de la fin. Le calme avant la tempête de Mexico ?" },
+            { time: "Prochain arrêt : Mexique", type: "info", text: "Manche 20 à Mexico, du 30 octobre au 1er novembre, sans Sprint. Verrouillage des équipes au lancement de la Q1. Antonelli peut être sacré dès dimanche avec une 9e place ou mieux. Il reste 5 courses pour sortir vos jetons." }
         ];
 
         const calendar2026 = [
@@ -190,8 +191,8 @@
             { round: 15, country: "Italie", name: "FORMULA 1 PIRELLI GRAN PREMIO D’ITALIA 2026", date: "04 - 06 sept", sprint: false, status: 'past' },
             { round: 16, country: "Espagne", name: "FORMULA 1 TAG HEUER GRAN PREMIO DE ESPAÑA 2026", date: "11 - 13 sept", sprint: false, status: 'past' },
             { round: 17, country: "Azerbaïdjan", name: "GRAND PRIX AZERBAIDJAN 2026 DE FORMULE 1 QATAR AIRWAYS", date: "24 - 26 sept", sprint: false, status: 'past' },
-            { round: 18, country: "Singapour", name: "GRAND PRIX DE SINGAPOUR 2026 DE FORMULE 1 SINGAPORE AIRLINES", date: "09 - 11 oct", sprint: true, status: 'upcoming' },
-            { round: 19, country: "États-Unis", name: "GRAND PRIX DES ÉTATS-UNIS DE FORMULE 1 MSC 2026", date: "23 - 25 oct", sprint: false, status: 'upcoming' },
+            { round: 18, country: "Singapour", name: "GRAND PRIX DE SINGAPOUR 2026 DE FORMULE 1 SINGAPORE AIRLINES", date: "09 - 11 oct", sprint: true, status: 'past' },
+            { round: 19, country: "États-Unis", name: "GRAND PRIX DES ÉTATS-UNIS DE FORMULE 1 MSC 2026", date: "23 - 25 oct", sprint: false, status: 'past' },
             { round: 20, country: "Mexique", name: "FORMULA 1 GRAN PREMIO DE LA CIUDAD DE MÉXICO 2026", date: "30 oct. - 01 nov", sprint: false, status: 'upcoming' },
             { round: 21, country: "Brésil", name: "FORMULE 1 MSC CRUISES GRANDE PRÊMIO DE SÃO PAULO 2026", date: "06 - 08 nov", sprint: false, status: 'upcoming' },
             { round: 22, country: "Las Vegas", name: "GRAND PRIX DE FORMULE 1 HEINEKEN LAS VEGAS 2026", date: "19 - 21 nov", sprint: false, status: 'upcoming' },
@@ -236,13 +237,13 @@
             );
         };
 
-        // Helper pour les couleurs du budget — échelle recalibrée post-Bakou (Manche 17).
-        // Budgets entre 111 et 130 M€ : l'ancienne échelle (122/118/114/110) mettait 7 joueurs en fuchsia.
+        // Helper pour les couleurs du budget — échelle recalibrée post-Austin (Manche 19).
+        // Budgets entre 114 et 139 M€ : l'échelle précédente (126/122/118/114) remettait 7 joueurs en fuchsia.
         const getBudgetColor = (budget) => {
-            if (budget >= 126.0) return 'text-fuchsia-400 bg-fuchsia-400/10 border-fuchsia-400/40 shadow-[0_0_10px_rgba(232,121,249,0.15)]';
-            if (budget >= 122.0) return 'text-emerald-400 bg-emerald-400/10 border-emerald-400/30';
-            if (budget >= 118.0) return 'text-blue-400 bg-blue-400/10 border-blue-400/30';
-            if (budget >= 114.0) return 'text-slate-300 bg-slate-700/50 border-slate-600';
+            if (budget >= 134.0) return 'text-fuchsia-400 bg-fuchsia-400/10 border-fuchsia-400/40 shadow-[0_0_10px_rgba(232,121,249,0.15)]';
+            if (budget >= 128.0) return 'text-emerald-400 bg-emerald-400/10 border-emerald-400/30';
+            if (budget >= 120.0) return 'text-blue-400 bg-blue-400/10 border-blue-400/30';
+            if (budget >= 117.0) return 'text-slate-300 bg-slate-700/50 border-slate-600';
             return 'text-red-400 bg-red-500/10 border-red-500/30';
         };
 
@@ -260,7 +261,7 @@
             const progressPercent = Math.round((fullyRegisteredCount / rawData.length) * 100);
 
             useEffect(() => {
-                // --- ALGORITHME DE COTES v3 : SIMULATION MONTE-CARLO (recalibré Manche 17) ---
+                // --- ALGORITHME DE COTES v3 : SIMULATION MONTE-CARLO (recalibré Manche 19) ---
                 // On rejoue MODELE.simulations fois la fin de saison et on compte qui termine 1er.
                 // 3 facteurs, conformément au cahier des charges :
                 //  1. Points : avance actuelle + forme (moyenne par course, hors bonus des jetons déjà joués)
@@ -519,11 +520,11 @@
                                     {/* LÉGENDE DES BUDGETS */}
                                     <div className="flex flex-wrap items-center gap-3 text-xs font-mono bg-slate-900 p-3 rounded-xl border border-slate-800 w-fit shadow-md">
                                         <span className="text-slate-400 font-bold uppercase tracking-wider mr-2"><DollarSignIcon className="inline w-4 h-4 mr-1"/>Budgets :</span>
-                                        <span className="px-2 py-0.5 rounded border text-fuchsia-400 bg-fuchsia-400/10 border-fuchsia-400/40">≥ 126 M€ (Coffre-fort)</span>
-                                        <span className="px-2 py-0.5 rounded border text-emerald-400 bg-emerald-400/10 border-emerald-400/30">≥ 122 M€ (Élite)</span>
-                                        <span className="px-2 py-0.5 rounded border text-blue-400 bg-blue-400/10 border-blue-400/30">≥ 118 M€ (Confortable)</span>
-                                        <span className="px-2 py-0.5 rounded border text-slate-300 bg-slate-700/50 border-slate-600">≥ 114 M€ (Moyenne)</span>
-                                        <span className="px-2 py-0.5 rounded border text-red-400 bg-red-500/10 border-red-500/30">&lt; 114 M€ (À sec)</span>
+                                        <span className="px-2 py-0.5 rounded border text-fuchsia-400 bg-fuchsia-400/10 border-fuchsia-400/40">≥ 134 M€ (Coffre-fort)</span>
+                                        <span className="px-2 py-0.5 rounded border text-emerald-400 bg-emerald-400/10 border-emerald-400/30">≥ 128 M€ (Élite)</span>
+                                        <span className="px-2 py-0.5 rounded border text-blue-400 bg-blue-400/10 border-blue-400/30">≥ 120 M€ (Confortable)</span>
+                                        <span className="px-2 py-0.5 rounded border text-slate-300 bg-slate-700/50 border-slate-600">≥ 117 M€ (Moyenne)</span>
+                                        <span className="px-2 py-0.5 rounded border text-red-400 bg-red-500/10 border-red-500/30">&lt; 117 M€ (À sec)</span>
                                     </div>
 
                                     <div className="bg-slate-900 border border-slate-800 rounded-2xl overflow-hidden shadow-xl">
