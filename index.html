@@ -4,19 +4,19 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Box Box League - Dashboard</title>
-    
+
     <!-- Tailwind CSS pour le design -->
     <script src="https://cdn.tailwindcss.com"></script>
-    
+
     <!-- React & ReactDOM -->
     <script src="https://unpkg.com/react@18/umd/react.production.min.js" crossorigin></script>
     <script src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js" crossorigin></script>
-    
+
     <!-- Babel pour lire le JSX dans le navigateur -->
     <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
 </head>
 <body class="bg-slate-950 text-slate-200">
-    
+
     <!-- C'est ici que l'application va s'afficher -->
     <div id="root"></div>
 
@@ -61,71 +61,69 @@
         const CANAL_LINK = "https://www.bing.com/ck/a?!&&p=acd1920acd80419b1eabcca53c05903a7815741e76b47f83e0b02b1d5ab8de2aJmltdHM9MTc3MjQ5NjAwMA&ptn=3&ver=2&hsh=4&fclid=028750fc-e5e4-67d5-3249-46b1e43c66c0&psq=regarder+f1+canal%2b&u=a1aHR0cHM6Ly9ib3V0aXF1ZS5jYW5hbHBsdXMuY29tL3Nwb3J0L2YxP21zb2NraWQ9MDI4NzUwZmNlNWU0NjdkNTMyNDk0NmIxZTQzYzY2YzA";
 
         // --- VERROUS DE SAISON ---
-        // Prime "Vainqueur Mi-Saison" figée à la trêve estivale (après la Manche 13, Hongrie). Ne suit plus le classement live.
+        // Prime "Vainqueur Mi-Saison" figée à la trêve estivale (après la Manche 11, Hongrie). Ne suit plus le classement live.
         const MI_SAISON_CHAMPION = "Ahmed";
 
-        // --- MOTEUR DE DONNÉES (MàJ GP États-Unis / Manche 19) ---
+        // --- MOTEUR DE DONNÉES (MàJ GP Brésil / Manche 20) ---
+        // "rang" = rang officiel F1 Fantasy, utilisé pour départager les égalités de points.
         const rawData = [
-            { id: 1, nom: "Ahmed", statut: "🐠", saisons: 0, titres: 0, paypal: true, ligue: true, baseProba: 0.5, surnom: "Touriste du Paddock", points: 4641, budget: 130.9, usedBoosters: ['Limitless', 'NoNegative', 'FinalFix'], whines: 0 },
-            { id: 2, nom: "Flo", statut: "🐬", saisons: 7, titres: 1, paypal: true, ligue: true, baseProba: 5.0, surnom: "Vieux loup de mer", points: 4040, budget: 121.6, usedBoosters: ['NoNegative', 'Limitless', '3X'], whines: 2 },
-            { id: 3, nom: "Simon", statut: "🦈", saisons: 7, titres: 4, paypal: true, ligue: true, baseProba: 33.0, surnom: "L'Apex Predator", points: 4520, budget: 138.4, usedBoosters: ['NoNegative', 'Limitless', 'Autopilot', 'Wildcard'], whines: 2 },
-            { id: 4, nom: "Valentin", statut: "🐬", saisons: 2, titres: 1, paypal: true, ligue: true, baseProba: 20.0, surnom: "Le Prodige", points: 4070, budget: 129.4, usedBoosters: ['NoNegative', 'Limitless', 'Autopilot'], whines: 0 },
-            { id: 5, nom: "Adri Collet", statut: "🐠", saisons: 0, titres: 0, paypal: true, ligue: true, baseProba: 3.0, surnom: "Chicane Mobile", points: 4402, budget: 131.0, usedBoosters: ['NoNegative', 'Autopilot', 'Wildcard', 'Limitless'], whines: 1 },
-            { id: 6, nom: "Lucas", statut: "🐠", saisons: 0, titres: 0, paypal: true, ligue: true, baseProba: 0.5, surnom: "Le petit nouveau", points: 4205, budget: 128.2, usedBoosters: ['NoNegative', 'FinalFix', 'Limitless', 'Autopilot'], whines: 1 },
-            { id: 7, nom: "Rémy", statut: "🐠", saisons: 0, titres: 0, paypal: true, ligue: true, baseProba: 0.5, surnom: "Rookie Error", points: 3995, budget: 119.1, usedBoosters: ['3X'], whines: 0 },
-            { id: 8, nom: "Pintu", statut: "🐋", saisons: 6, titres: 0, paypal: true, ligue: true, baseProba: 8.0, surnom: "Pneu Dur", points: 3461, budget: 136.1, usedBoosters: ['Limitless', 'Wildcard'], whines: 2 },
-            { id: 9, nom: "Marc", statut: "🐠", saisons: 0, titres: 0, paypal: true, ligue: true, baseProba: 0.5, surnom: "Rookie Tardif", points: 3586, budget: 119.5, usedBoosters: ['NoNegative', 'Limitless', '3X', 'Wildcard'], whines: 2 },
-            { id: 10, nom: "Ti bordo", statut: "🐳", saisons: 7, titres: 0, paypal: true, ligue: true, baseProba: 10.0, surnom: "Le Diesel", points: 3495, budget: 122.7, usedBoosters: ['Wildcard', 'NoNegative', 'Autopilot'], whines: 1 },
-            { id: 11, nom: "Stéphane", statut: "🐠", saisons: 0, titres: 0, paypal: true, ligue: true, baseProba: 0.5, surnom: "En rodage", points: 2880, budget: 114.6, usedBoosters: ['3X'], whines: 0 },
-            { id: 12, nom: "Adams", statut: "🐠", saisons: 0, titres: 0, paypal: true, ligue: true, baseProba: 2.0, surnom: "Dans les graviers", points: 2866, budget: 118.4, usedBoosters: ['3X', 'Limitless'], whines: 0 },
-            { id: 13, nom: "Gus", statut: "🐬", saisons: 7, titres: 1, paypal: true, ligue: true, baseProba: 15.0, surnom: "Aileron Mobile Activé", points: 3903, budget: 138.3, usedBoosters: ['Wildcard', 'Limitless', 'Autopilot', 'NoNegative', '3X'], whines: 4 },
-            { id: 14, nom: "Léo", statut: "🐠", saisons: 0, titres: 0, paypal: true, ligue: true, baseProba: 1.0, surnom: "Drapeau Bleu", points: 3763, budget: 120.7, usedBoosters: ['Limitless', 'NoNegative'], whines: 0 },
-            { id: 15, nom: "Johan", statut: "🐠", saisons: 0, titres: 0, paypal: true, ligue: true, baseProba: 0.5, surnom: "Dans le mur de la pitlane", points: 3168, budget: 117.3, usedBoosters: ['Limitless'], whines: 1 },
+            { id: 1,  nom: "Ahmed",       statut: "🐠", saisons: 0, titres: 0, paypal: true, ligue: true, baseProba: 0.5,  surnom: "Touriste du Paddock",       points: 5021, budget: 131.8, usedBoosters: ['Limitless', 'NoNegative', 'FinalFix'],   whines: 0, rang: 2 },
+            { id: 2,  nom: "Flo",         statut: "🐬", saisons: 7, titres: 1, paypal: true, ligue: true, baseProba: 5.0,  surnom: "Vieux loup de mer",         points: 4372, budget: 119.4, usedBoosters: ['NoNegative', 'Limitless', '3X'],  whines: 2, rang: 8 },
+            { id: 3,  nom: "Simon",       statut: "🦈", saisons: 7, titres: 4, paypal: true, ligue: true, baseProba: 33.0, surnom: "L'Apex Predator",           points: 5107, budget: 139.8, usedBoosters: ['NoNegative', 'Limitless', 'Autopilot', 'Wildcard', '3X'],  whines: 3, rang: 1 },
+            { id: 4,  nom: "Valentin",    statut: "🐬", saisons: 2, titres: 1, paypal: true, ligue: true, baseProba: 20.0, surnom: "Le Prodige",                points: 4454, budget: 129.6, usedBoosters: ['NoNegative', 'Limitless', 'Autopilot'],  whines: 0, rang: 6 },
+            { id: 5,  nom: "Adri Collet", statut: "🐠", saisons: 0, titres: 0, paypal: true, ligue: true, baseProba: 3.0,  surnom: "Chicane Mobile",            points: 4861, budget: 134.3, usedBoosters: ['NoNegative', 'Autopilot', 'Wildcard', 'Limitless'], whines: 1, rang: 3 },
+            { id: 6,  nom: "Lucas",       statut: "🐠", saisons: 0, titres: 0, paypal: true, ligue: true, baseProba: 0.5,  surnom: "Le petit nouveau",          points: 4678, budget: 129.6, usedBoosters: ['NoNegative', 'FinalFix', 'Limitless', 'Autopilot', '3X'],  whines: 1, rang: 4 },
+            { id: 7,  nom: "Rémy",        statut: "🐠", saisons: 0, titres: 0, paypal: true, ligue: true, baseProba: 0.5,  surnom: "Rookie Error",              points: 4372, budget: 116.9, usedBoosters: ['3X'],                     whines: 0, rang: 7 },
+            { id: 8,  nom: "Pintu",       statut: "🐋", saisons: 6, titres: 0, paypal: true, ligue: true, baseProba: 8.0,  surnom: "Pneu Dur",                  points: 3831, budget: 139.5, usedBoosters: ['Limitless', 'Wildcard'],   whines: 2, rang: 12 },
+            { id: 9,  nom: "Marc",        statut: "🐠", saisons: 0, titres: 0, paypal: true, ligue: true, baseProba: 0.5,  surnom: "Rookie Tardif",             points: 4040, budget: 120.7, usedBoosters: ['NoNegative', 'Limitless', '3X', 'Wildcard'], whines: 2, rang: 11 },
+            { id: 10, nom: "Ti bordo",    statut: "🐳", saisons: 7, titres: 0, paypal: true, ligue: true, baseProba: 10.0, surnom: "Le Diesel",                 points: 4061, budget: 125.9, usedBoosters: ['Wildcard', 'NoNegative', 'Autopilot', 'Limitless'],                whines: 1, rang: 10 },
+            { id: 11, nom: "Stéphane",    statut: "🐠", saisons: 0, titres: 0, paypal: true, ligue: true, baseProba: 0.5,  surnom: "En rodage",                 points: 3127, budget: 110.7, usedBoosters: ['3X'],                     whines: 0, rang: 15 },
+            { id: 12, nom: "Adams",       statut: "🐠", saisons: 0, titres: 0, paypal: true, ligue: true, baseProba: 2.0,  surnom: "Dans les graviers",         points: 3226, budget: 118.5, usedBoosters: ['3X', 'Limitless'],         whines: 0, rang: 14 },
+            { id: 13, nom: "Gus",         statut: "🐬", saisons: 7, titres: 1, paypal: true, ligue: true, baseProba: 15.0, surnom: "Aileron Mobile Activé",     points: 4519, budget: 142.7, usedBoosters: ['Wildcard', 'Limitless', 'Autopilot', 'NoNegative', '3X'],   whines: 4, rang: 5 },
+            { id: 14, nom: "Léo",         statut: "🐠", saisons: 0, titres: 0, paypal: true, ligue: true, baseProba: 1.0,  surnom: "Drapeau Bleu",              points: 4204, budget: 122.5, usedBoosters: ['Limitless', 'NoNegative'],  whines: 0, rang: 9 },
+            { id: 15, nom: "Johan",       statut: "🐠", saisons: 0, titres: 0, paypal: true, ligue: true, baseProba: 0.5,  surnom: "Dans le mur de la pitlane", points: 3610, budget: 119.7, usedBoosters: ['Limitless', 'NoNegative', 'Autopilot'],                          whines: 1, rang: 13 },
         ];
 
-        // Paramètres de saison (2 manches annulées : R4 Bahreïn, R5 Arabie Saoudite)
-        const MANCHE_ACTUELLE = 19;      // dernière manche disputée (pilote la jauge du header)
-        const COURSES_DISPUTEES = 17;    // manches réellement courues
-        const COURSES_TOTALES = 22;      // 24 - 2 annulées
-
-        // --- PARAMÈTRES DU MODÈLE DE PRONOSTICS (v3 Monte-Carlo, Manche 19) ---
+        // --- PARAMÈTRES DU MODÈLE DE PRONOSTICS (v3 Monte-Carlo, Manche 20) ---
         // Gain moyen estimé (pts) quand un jeton est joué. Sert à 2 choses :
         //  - retirer des points déjà marqués le "coup de pouce" des jetons consommés (forme réelle)
-        //  - créditer le potentiel des jetons encore en stock
+        //  - créditer le potentiel des jetons encore en stock (dans la limite d'un jeton par course restante)
         const VALEUR_BOOSTERS = { '3X': 40, 'Limitless': 90, 'NoNegative': 12, 'Wildcard': 15, 'Autopilot': 12, 'FinalFix': 15 };
         const MODELE = {
             simulations: 20000,  // fins de saison simulées
             sigmaCourse: 55,     // aléa d'un joueur sur une course (pts, écart-type)
-            sigmaBooster: 20,    // aléa supplémentaire par jeton restant (timing plus ou moins réussi)
+            sigmaBooster: 20,    // aléa supplémentaire par jeton jouable (timing plus ou moins réussi)
             regression: 0.5,     // la forme passée ne se prolonge qu'à 50% (retour vers la moyenne)
             poidsBudget: 0.8,    // pts par course pour chaque M€ au-dessus de la moyenne de la ligue
             graine: 2026         // graine fixe : mêmes cotes à chaque chargement de la page
         };
 
         const f1Standings = [
-            { pos: 1, driver: "K. Antonelli", team: "Mercedes", points: 365, wins: 9, podiums: 15 },
-            { pos: 2, driver: "G. Russell", team: "Mercedes", points: 242, wins: 3, podiums: 8 },
-            { pos: 3, driver: "L. Hamilton", team: "Ferrari", points: 241, wins: 1, podiums: 6 },
-            { pos: 4, driver: "M. Verstappen", team: "Red Bull Racing", points: 236, wins: 2, podiums: 10 },
-            { pos: 5, driver: "C. Leclerc", team: "Ferrari", points: 233, wins: 1, podiums: 6 },
-            { pos: 6, driver: "L. Norris", team: "McLaren", points: 211, wins: 2, podiums: 5 },
-            { pos: 7, driver: "O. Piastri", team: "McLaren", points: 144, wins: 0, podiums: 2 },
-            { pos: 8, driver: "I. Hadjar", team: "Red Bull Racing", points: 105, wins: 0, podiums: 2 },
-            { pos: 9, driver: "L. Lawson", team: "Racing Bulls", points: 77, wins: 0, podiums: 0 },
-            { pos: 10, driver: "P. Gasly", team: "Alpine", points: 42, wins: 0, podiums: 0 },
-            { pos: 11, driver: "A. Lindblad", team: "Racing Bulls", points: 38, wins: 0, podiums: 0 },
-            { pos: 12, driver: "F. Colapinto", team: "Alpine", points: 27, wins: 0, podiums: 0 },
-            { pos: 13, driver: "O. Bearman", team: "Haas F1 Team", points: 23, wins: 0, podiums: 0 },
-            { pos: 14, driver: "N. Hulkenberg", team: "Audi", points: 13, wins: 0, podiums: 0 },
-            { pos: 15, driver: "G. Bortoleto", team: "Audi", points: 10, wins: 0, podiums: 0 },
-            { pos: 16, driver: "E. Ocon", team: "Haas F1 Team", points: 7, wins: 0, podiums: 0 },
-            { pos: 17, driver: "F. Alonso", team: "Aston Martin", points: 7, wins: 0, podiums: 0 },
-            { pos: 18, driver: "C. Sainz", team: "Williams", points: 7, wins: 0, podiums: 0 },
-            { pos: 19, driver: "A. Albon", team: "Williams", points: 5, wins: 0, podiums: 0 },
-            { pos: 20, driver: "Y. Tsunoda", team: "Racing Bulls", points: 1, wins: 0, podiums: 0 },
-            { pos: 21, driver: "L. Stroll", team: "Aston Martin", points: 0, wins: 0, podiums: 0 },
-            { pos: 22, driver: "V. Bottas", team: "Cadillac", points: 0, wins: 0, podiums: 0 },
-            { pos: 23, driver: "S. Perez", team: "Cadillac", points: 0, wins: 0, podiums: 0 },
+            { pos: 1,  driver: "K. Antonelli",  team: "Mercedes",        points: 390, wins: 9, podiums: 16 },
+            { pos: 2,  driver: "M. Verstappen", team: "Red Bull Racing", points: 279, wins: 3, podiums: 12 },
+            { pos: 3,  driver: "G. Russell",    team: "Mercedes",        points: 262, wins: 3, podiums: 8 },
+            { pos: 4,  driver: "L. Hamilton",   team: "Ferrari",         points: 261, wins: 1, podiums: 7 },
+            { pos: 5,  driver: "C. Leclerc",    team: "Ferrari",         points: 249, wins: 1, podiums: 6 },
+            { pos: 6,  driver: "L. Norris",     team: "McLaren",         points: 246, wins: 3, podiums: 6 },
+            { pos: 7,  driver: "O. Piastri",    team: "McLaren",         points: 152, wins: 0, podiums: 2 },
+            { pos: 8,  driver: "I. Hadjar",     team: "Red Bull Racing", points: 122, wins: 0, podiums: 3 },
+            { pos: 9,  driver: "L. Lawson",     team: "Racing Bulls",    points: 89,  wins: 0, podiums: 0 },
+            { pos: 10, driver: "P. Gasly",      team: "Alpine",          points: 42,  wins: 0, podiums: 0 },
+            { pos: 11, driver: "A. Lindblad",   team: "Racing Bulls",    points: 38,  wins: 0, podiums: 0 },
+            { pos: 12, driver: "F. Colapinto",  team: "Alpine",          points: 27,  wins: 0, podiums: 0 },
+            { pos: 13, driver: "O. Bearman",    team: "Haas F1 Team",    points: 23,  wins: 0, podiums: 0 },
+            { pos: 14, driver: "G. Bortoleto",  team: "Audi",            points: 14,  wins: 0, podiums: 0 },
+            { pos: 15, driver: "N. Hulkenberg", team: "Audi",            points: 14,  wins: 0, podiums: 0 },
+            { pos: 16, driver: "E. Ocon",       team: "Haas F1 Team",    points: 7,   wins: 0, podiums: 0 },
+            { pos: 17, driver: "F. Alonso",     team: "Aston Martin",    points: 7,   wins: 0, podiums: 0 },
+            { pos: 18, driver: "C. Sainz",      team: "Williams",        points: 7,   wins: 0, podiums: 0 },
+            { pos: 19, driver: "A. Albon",      team: "Williams",        points: 5,   wins: 0, podiums: 0 },
+            { pos: 20, driver: "Y. Tsunoda",    team: "Racing Bulls",    points: 1,   wins: 0, podiums: 0 },
+            { pos: 21, driver: "R. Hirakawa",   team: "Haas F1 Team",    points: 1,   wins: 0, podiums: 0 },
+            { pos: 22, driver: "L. Stroll",     team: "Aston Martin",    points: 0,   wins: 0, podiums: 0 },
+            { pos: 23, driver: "V. Bottas",     team: "Cadillac",        points: 0,   wins: 0, podiums: 0 },
+            { pos: 24, driver: "S. Perez",      team: "Cadillac",        points: 0,   wins: 0, podiums: 0 },
+            { pos: 25, driver: "Câmara",        team: "Haas F1 Team",    points: 0,   wins: 0, podiums: 0 },
         ];
 
         const getTeamColor = (team) => {
@@ -159,50 +157,56 @@
         };
 
         const paddockNews = [
-            { time: "GP des États-Unis", type: "exploit", text: "Antonelli s'impose à Austin depuis la pole, devant Leclerc et Verstappen : 9e victoire de la saison pour le Kid de Bologne. Hamilton (4e) et Norris (5e) suivent, Russell n'est que 8e après une pénalité de 5 secondes. Et au Mexique, une 9e place suffira à Kimi pour être sacré." },
-            { time: "Championnat F1", type: "drama", text: "Antonelli 365 pts, Russell 242, Hamilton 241, Verstappen 236, Leclerc 233. Verstappen, Leclerc et Norris sont hors course pour le titre, Russell et Hamilton n'ont plus qu'un espoir mathématique : 123 pts de retard, 125 en jeu. Chez les constructeurs, Mercedes (607) écrase Ferrari (474), et McLaren et Red Bull sont à égalité parfaite à 355." },
-            { time: "Fantasy du GP", type: "exploit", text: "Radio Check Racing (Johan) explose le compteur à Austin avec 322 pts : Leclerc, Antonelli, Verstappen, Hamilton, Norris et les écuries Ferrari et Mercedes, soit le top 5 de la course et le doublé des meilleures écuries. Ça ressemble furieusement à un Limitless. Lucas (266) et Simon (257) complètent le podium, Gus (247) est 4e, Ahmed (228) 7e. Pintu ferme la marche avec 92 pts." },
-            { time: "Jumeaux d'Austin", type: "drama", text: "Simon et Gus ont aligné exactement la même équipe à Austin : Verstappen, Leclerc, Lawson, Hülkenberg, Alonso, plus Red Bull et Ferrari. Résultat : 257 contre 247. Dix points d'écart pour deux équipes identiques : DRS Boost, transfert de trop ou simple hasard ? L'enquête de la FIA est en cours." },
-            { time: "Mania Hülkenberg", type: "rookie", text: "Hülkenberg a fini 11e (0 pt) mais figurait dans 10 équipes sur 15 : Lucas, Simon, Gus, Léo, Ahmed, Flo, Marc, Adams, Pintu et Canada Dry Racing. Seuls cinq joueurs ont résisté à l'appel du Hulk." },
-            { time: "Rattrapage Singapour", type: "exploit", text: "Pendant que le dashboard révisait ses cartes, Verstappen faisait le doublé à Marina Bay : victoire au Sprint puis en course, devant Leclerc et Antonelli. Russell, en première ligne, s'est crashé dès le premier tour du Sprint, et Norris et Piastri se sont touchés dans le dernier tour. Dimanche noir pour les propriétaires de McLaren." },
-            { time: "Classement Box Box", type: "exploit", text: "Ahmed (4641) gagne 750 pts en deux GP, mais l'avance de Simon (4520) fond à 121 pts (142 à Bakou). Adri Collet garde le dernier strapontin du podium (4402). Lucas passe 4e (4205), Valentin glisse 5e (4070), Flo double Rémy pour la 6e place, et Johan gagne 839 pts en deux GP : la plus grosse progression de la ligue." },
-            { time: "Finance & Gros Sous", type: "exploit", text: "Thriller du plus gros budget : Simon (138,4 M€) devance Gus (138,3 M€) de 100 000 € seulement. Pintu (136,1 M€) rôde en embuscade, Adri Collet (131 M€) et Ahmed (130,9 M€) suivent. Stéphane ferme la marche à 114,6 M€. Les 30 € se jouent à la virgule près." },
-            { time: "Alerte Stratégie", type: "drama", text: "Simon et Marc ont sorti leur Wildcard, Ti bordo a dégainé No Negative et Autopilot, Johan son Limitless. Gus n'a plus que son Final Fix. À l'inverse, Rémy, Johan et Stéphane ont encore 5 jetons pour 5 courses : un jeton par week-end jusqu'à Abu Dhabi, sans aucun droit à l'erreur." },
-            { time: "Le Simulateur", type: "rookie", text: "20 000 fins de saison simulées sur les 5 courses restantes. Verdict : Ahmed 73,1 % de chances de titre (71,1 % à Bakou), Simon 23,8 %, Adri Collet 3,1 %. Tous les autres sont à 0 %, il faudra un miracle. Pour la 3e place, Lucas garde 9,5 % de chances de top 3." },
-            { time: "Bureau des Pleurs", type: "drama", text: "Compteur inchangé depuis Bakou : Gus reste le patron du Mur des Pleureuses avec 4 unités, devant Simon, Flo, Marc et Pintu (2 chacun). Un silence radio suspect à cinq courses de la fin. Le calme avant la tempête de Mexico ?" },
-            { time: "Prochain arrêt : Mexique", type: "info", text: "Manche 20 à Mexico, du 30 octobre au 1er novembre, sans Sprint. Verrouillage des équipes au lancement de la Q1. Antonelli peut être sacré dès dimanche avec une 9e place ou mieux. Il reste 5 courses pour sortir vos jetons." }
+            { time: "GP Brésil", type: "exploit", text: "Lando Norris s'impose à Interlagos pour sa troisième victoire de l'année. Verstappen et Hadjar complètent le podium : le double Red Bull de Bakou, version brésilienne. Max signe son sixième podium d'affilée (Bakou compris), un rythme de champion pour un homme qui ne le sera pas cette année." },
+            { time: "Antonelli sacré à Mexico", type: "drama", text: "Troisième derrière Verstappen et Hamilton, Kimi Antonelli devient champion du monde et le plus jeune de l'histoire de la F1. Course folle : drapeau rouge, Safety Cars à répétition, Russell relégué de la 2e à la 5e place dès le premier virage puis pénalisé de 10 secondes, les deux Alpine privées de leurs points après coup. Hamilton, parti en pole et battu de 0,799s, a de quoi râler." },
+            { time: "Manche 16 : Bahreïn à Sepang", type: "info", text: "Bahreïn étant impossible, la F1 a posé ses valises en Malaisie sous le nom de GP de Bahreïn. Départ retardé de plus de 90 minutes par les orages, tour de formation de comédie, puis victoire de Verstappen, la première de sa saison et la première de Red Bull avec son propre moteur, devant Antonelli et Hamilton. Russell, en panne moteur sur la fin, y laisse ses derniers espoirs de titre. Le calendrier passe à 23 manches, l'Arabie Saoudite restant annulée." },
+            { time: "Singapour & Austin", type: "exploit", text: "À Singapour, Verstappen réussit le doublé Sprint plus course devant Leclerc et Antonelli, pendant que Hamilton glisse de la 3e à la 6e place sur une stratégie de pneus ratée. À Austin, Antonelli gagne en un seul arrêt devant Leclerc et Verstappen, sans encore verrouiller le titre. Singapour était aussi le dernier week-end Sprint de la saison." },
+            { time: "Championnat F1", type: "drama", text: "Antonelli boucle ce cycle à 390 pts, titre en poche. Verstappen s'offre la 2e place (279) avec 116 points pris depuis Bakou. Derrière, bagarre à quatre pour la 3e place en 16 points : Russell 262, Hamilton 261, Leclerc 249, Norris 246. Piastri (152) et Hadjar (122) tiennent les 7e et 8e rangs." },
+            { time: "Fantasy : Mexique & Brésil", type: "exploit", text: "Sur les deux derniers GP, Degenerate Racing (Gus) signe la plus grosse progression de la ligue : +616 pts. Simon suit avec +587 (3X joué au Brésil, pénalité de 10 pts pour transfert en trop déjà déduite), puis Ti bordo avec +566 grâce à son Limitless. Plus mauvais élève : Stéphane, +247 seulement. Le pleureur en chef a de quoi sourire." },
+            { time: "Classement Box Box", type: "exploit", text: "Simon reprend le fauteuil de leader (5107) et compte 86 pts d'avance sur Ahmed (5021), qui n'a pris que 380 pts en deux GP contre 587 pour son rival. Adri Collet garde la 3e place (4861). Lucas s'installe 4e (4678) et Gus bondit de la 8e à la 5e place depuis Bakou (4519), devant Valentin (4454). Égalité parfaite à 4372 pts entre Rémy et Flo : F1 Fantasy donne la 7e place à Rémy." },
+            { time: "Finance & Gros Sous", type: "exploit", text: "Retournement au sommet : Gus passe devant avec 142,7 M€, soit 2,9 M€ de plus que Simon (139,8 M€), pour la prime de 30 € du plus gros budget. Pintu complète le podium financier à 139,5 M€ alors qu'il pointe seulement 12e : beaucoup de budget, peu de points. À l'autre bout, Stéphane plonge à 110,7 M€." },
+            { time: "Alerte Stratégie", type: "drama", text: "Plus que 3 courses (Las Vegas, Qatar, Abu Dhabi) et plus aucun week-end Sprint : le 3X a perdu son terrain de jeu favori. Simon et Gus n'ont plus que le Final Fix, Lucas plus que le Wildcard. Rémy et Stéphane gardent 5 jetons, Limitless compris, mais n'en joueront que 3 au mieux : un seul jeton par week-end. Ti bordo a dégainé son Limitless au Brésil, et Johan, qui n'avait encore rien joué à Bakou, en a sorti trois depuis." },
+            { time: "Le Simulateur", type: "rookie", text: "Moteur de pronostics recalibré après le Brésil : 20 000 fins de saison simulées sur les 3 courses restantes, avec un seul jeton jouable par week-end. Verdict : Simon 64,4 % de chances de titre (cote 1,55), Ahmed 33,7 % (cote 2,97), Adri Collet 1,9 %. Chacun des trois finit dans le Top 3 dans plus de 96 % des simulations. Pour tous les autres, il faudra un miracle ou un Limitless très bien placé." },
+            { time: "Bureau des Pleurs", type: "drama", text: "Une seule nouvelle plainte en cinq GP, et elle vient de Simon : 3 whines, le voilà dauphin de Gus (4) au Mur des Pleureuses, devant Flo, Marc et Pintu (2 chacun). Six joueurs affichent toujours zéro : Ahmed, Valentin, Rémy, Léo, Adams et Stéphane. Le calme d'avant Las Vegas ?" },
+            { time: "Prochain arrêt : Las Vegas", type: "info", text: "Manche 21 sur le Strip, du 19 au 21 novembre, puis Qatar (27 - 29 nov) et Abu Dhabi (4 - 6 déc), toujours maintenus au calendrier. Trois courses, aucun Sprint, un jeton maximum par week-end : chaque décision pèse lourd. Verrouillage des équipes au lancement de la Q1." }
         ];
 
         const calendar2026 = [
             { round: 1, country: "Australie", name: "GRAND Prix d’Australie 2026 DE FORMULE 1 QATAR AIRWAYS", date: "06 - 08 mars", sprint: false, status: 'past' },
             { round: 2, country: "Chine", name: "GRAND PRIX DE CHINE DE FORMULE 1 HEINEKEN 2026", date: "13 - 15 mars", sprint: true, status: 'past' },
             { round: 3, country: "Japon", name: "FORMULA 1 ARAMCO GRAND PRIX DU JAPON 2026", date: "27 - 29 mars", sprint: false, status: 'past' },
-            { round: 4, country: "Bahreïn", name: "GRAND PRIX DE BAHREÏN DE FORMULE 1 GULF AIR 2026", date: "10 - 12 avril", sprint: false, status: 'canceled' },
-            { round: 5, country: "Arabie Saoudite", name: "GRAND PRIX D’ARABIE SAOUDITE DE FORMULE 1 STC 2026", date: "17 - 19 avril", sprint: false, status: 'canceled' },
-            { round: 6, country: "Miami", name: "FORMULE 1 CRYPTO.COM GRAND PRIX DE MIAMI 2026", date: "01 - 03 mai", sprint: true, status: 'past' },
-            { round: 7, country: "Canada", name: "GRAND PRIX LENOVO DU CANADA 2026 DE FORMULE 1", date: "22 - 24 mai", sprint: true, status: 'past' },
-            { round: 8, country: "Monaco", name: "GRAND PRIX DE MONACO DE FORMULA LOUIS VUITTON 2026", date: "05 - 07 juin", sprint: false, status: 'past' },
-            { round: 9, country: "Barcelone-Catalogne", name: "FORMULA 1 MSC CRUISES GRAN PREMIO DE BARCELONA-CATALOGNE 2026", date: "12 - 14 juin", sprint: false, status: 'past' },
-            { round: 10, country: "Autriche", name: "GRAND PRIX D’AUTRICHE LENOVO DE FORMULE 1 2026", date: "26 - 28 juin", sprint: false, status: 'past' },
-            { round: 11, country: "Grande-Bretagne", name: "GRAND PRIX DE GRANDE-BRETAGNE DE FORMULE PIRELLI 2026", date: "03 - 05 juil.", sprint: true, status: 'past' },
-            { round: 12, country: "Belgique", name: "GRAND Prix de BELGIQUE 2026 FORMULE 1 MOËT & CHANDON", date: "17 - 19 juillet", sprint: false, status: 'past' },
-            { round: 13, country: "Hongrie", name: "GRAND PRIX DE HONGRIE AWS DE FORMULE 1 2026", date: "24 - 26 juillet", sprint: false, status: 'past' },
-            { round: 14, country: "Pays-Bas", name: "GRAND PRIX DES PAYS-BAS HEINEKEN DE FORMULE 1 2026", date: "21 - 23 août", sprint: true, status: 'past' },
-            { round: 15, country: "Italie", name: "FORMULA 1 PIRELLI GRAN PREMIO D’ITALIA 2026", date: "04 - 06 sept", sprint: false, status: 'past' },
-            { round: 16, country: "Espagne", name: "FORMULA 1 TAG HEUER GRAN PREMIO DE ESPAÑA 2026", date: "11 - 13 sept", sprint: false, status: 'past' },
-            { round: 17, country: "Azerbaïdjan", name: "GRAND PRIX AZERBAIDJAN 2026 DE FORMULE 1 QATAR AIRWAYS", date: "24 - 26 sept", sprint: false, status: 'past' },
-            { round: 18, country: "Singapour", name: "GRAND PRIX DE SINGAPOUR 2026 DE FORMULE 1 SINGAPORE AIRLINES", date: "09 - 11 oct", sprint: true, status: 'past' },
-            { round: 19, country: "États-Unis", name: "GRAND PRIX DES ÉTATS-UNIS DE FORMULE 1 MSC 2026", date: "23 - 25 oct", sprint: false, status: 'past' },
-            { round: 20, country: "Mexique", name: "FORMULA 1 GRAN PREMIO DE LA CIUDAD DE MÉXICO 2026", date: "30 oct. - 01 nov", sprint: false, status: 'upcoming' },
-            { round: 21, country: "Brésil", name: "FORMULE 1 MSC CRUISES GRANDE PRÊMIO DE SÃO PAULO 2026", date: "06 - 08 nov", sprint: false, status: 'upcoming' },
-            { round: 22, country: "Las Vegas", name: "GRAND PRIX DE FORMULE 1 HEINEKEN LAS VEGAS 2026", date: "19 - 21 nov", sprint: false, status: 'upcoming' },
-            { round: 23, country: "Qatar", name: "GRAND Prix QATAR 2026 DE FORMULE 1 QATAR AIRWAYS", date: "27 - 29 nov", sprint: false, status: 'upcoming' },
-            { round: 24, country: "Abu Dhabi", name: "FORMULE 1 ETIHAD AIRWAYS GRAND PRIX D’ABU DHABI 2026", date: "04 - 06 déc", sprint: false, status: 'upcoming' },
+            { round: null, country: "Arabie Saoudite", name: "GRAND PRIX D’ARABIE SAOUDITE DE FORMULE 1 STC 2026", date: "17 - 19 avril", sprint: false, status: 'canceled' },
+            { round: 4, country: "Miami", name: "FORMULE 1 CRYPTO.COM GRAND PRIX DE MIAMI 2026", date: "01 - 03 mai", sprint: true, status: 'past' },
+            { round: 5, country: "Canada", name: "GRAND PRIX LENOVO DU CANADA 2026 DE FORMULE 1", date: "22 - 24 mai", sprint: true, status: 'past' },
+            { round: 6, country: "Monaco", name: "GRAND PRIX DE MONACO DE FORMULA LOUIS VUITTON 2026", date: "05 - 07 juin", sprint: false, status: 'past' },
+            { round: 7, country: "Barcelone-Catalogne", name: "FORMULA 1 MSC CRUISES GRAN PREMIO DE BARCELONA-CATALOGNE 2026", date: "12 - 14 juin", sprint: false, status: 'past' },
+            { round: 8, country: "Autriche", name: "GRAND PRIX D’AUTRICHE LENOVO DE FORMULE 1 2026", date: "26 - 28 juin", sprint: false, status: 'past' },
+            { round: 9, country: "Grande-Bretagne", name: "GRAND PRIX DE GRANDE-BRETAGNE DE FORMULE PIRELLI 2026", date: "03 - 05 juil.", sprint: true, status: 'past' },
+            { round: 10, country: "Belgique", name: "GRAND Prix de BELGIQUE 2026 FORMULE 1 MOËT & CHANDON", date: "17 - 19 juillet", sprint: false, status: 'past' },
+            { round: 11, country: "Hongrie", name: "GRAND PRIX DE HONGRIE AWS DE FORMULE 1 2026", date: "24 - 26 juillet", sprint: false, status: 'past' },
+            { round: 12, country: "Pays-Bas", name: "GRAND PRIX DES PAYS-BAS HEINEKEN DE FORMULE 1 2026", date: "21 - 23 août", sprint: true, status: 'past' },
+            { round: 13, country: "Italie", name: "FORMULA 1 PIRELLI GRAN PREMIO D’ITALIA 2026", date: "04 - 06 sept", sprint: false, status: 'past' },
+            { round: 14, country: "Espagne", name: "FORMULA 1 TAG HEUER GRAN PREMIO DE ESPAÑA 2026", date: "11 - 13 sept", sprint: false, status: 'past' },
+            { round: 15, country: "Azerbaïdjan", name: "GRAND PRIX AZERBAIDJAN 2026 DE FORMULE 1 QATAR AIRWAYS", date: "24 - 26 sept", sprint: false, status: 'past' },
+            { round: 16, country: "Malaisie", name: "FORMULA 1 GULF AIR BAHRAIN GRAND PRIX IN MALAYSIA 2026 (SEPANG)", date: "02 - 04 oct", sprint: false, status: 'past' },
+            { round: 17, country: "Singapour", name: "GRAND PRIX DE SINGAPOUR 2026 DE FORMULE 1 SINGAPORE AIRLINES", date: "09 - 11 oct", sprint: true, status: 'past' },
+            { round: 18, country: "États-Unis", name: "GRAND PRIX DES ÉTATS-UNIS DE FORMULE 1 MSC 2026", date: "23 - 25 oct", sprint: false, status: 'past' },
+            { round: 19, country: "Mexique", name: "FORMULA 1 GRAN PREMIO DE LA CIUDAD DE MÉXICO 2026", date: "30 oct. - 01 nov", sprint: false, status: 'past' },
+            { round: 20, country: "Brésil", name: "FORMULE 1 MSC CRUISES GRANDE PRÊMIO DE SÃO PAULO 2026", date: "06 - 08 nov", sprint: false, status: 'past' },
+            { round: 21, country: "Las Vegas", name: "GRAND PRIX DE FORMULE 1 HEINEKEN LAS VEGAS 2026", date: "19 - 21 nov", sprint: false, status: 'upcoming' },
+            { round: 22, country: "Qatar", name: "GRAND Prix QATAR 2026 DE FORMULE 1 QATAR AIRWAYS", date: "27 - 29 nov", sprint: false, status: 'upcoming' },
+            { round: 23, country: "Abu Dhabi", name: "FORMULE 1 ETIHAD AIRWAYS GRAND PRIX D’ABU DHABI 2026", date: "04 - 06 déc", sprint: false, status: 'upcoming' },
         ];
 
         // Prochain GP = première manche encore 'upcoming' du calendrier (pilote la timeline et le calendrier)
         const PROCHAIN_GP = calendar2026.find(r => r.status === 'upcoming') || null;
         const PROCHAINE_MANCHE = PROCHAIN_GP ? PROCHAIN_GP.round : null;
+
+        // Paramètres de saison : calculés automatiquement depuis le calendrier (rien à modifier à la main).
+        // Course annulée (Arabie Saoudite) = exclue du total. Le GP de Bahreïn s'est couru à Sepang (manche 16).
+        const COURSES_TOTALES = calendar2026.filter(r => r.status !== 'canceled').length;   // 23
+        const COURSES_DISPUTEES = calendar2026.filter(r => r.status === 'past').length;     // manches réellement courues
+        const MANCHE_ACTUELLE = COURSES_DISPUTEES;                                          // dernière manche disputée (pilote la jauge du header)
 
         // --- COMPOSANTS UI MINEURS ---
         const ProgressBar = ({ value, color = "bg-blue-500" }) => (
@@ -221,7 +225,7 @@
                 'FinalFix': { icon: <WrenchIcon className="w-3 h-3"/>, bg: 'bg-rose-500/20', text: 'text-rose-400', border: 'border-rose-500/50', label: 'FIX' }
             };
             const c = config[type];
-            
+
             if (used) {
                 return (
                     <div onClick={onClick} className="flex items-center justify-center w-8 h-8 rounded-full border bg-slate-800/50 border-slate-700/50 text-slate-600 cursor-not-allowed shadow-inner" title={`${type} (Déjà utilisé)`}>
@@ -237,13 +241,13 @@
             );
         };
 
-        // Helper pour les couleurs du budget — échelle recalibrée post-Austin (Manche 19).
-        // Budgets entre 114 et 139 M€ : l'échelle précédente (126/122/118/114) remettait 7 joueurs en fuchsia.
+        // Helper pour les couleurs du budget — échelle recalibrée post-Brésil (Manche 20).
+        // Budgets entre 110 et 143 M€ (moyenne ~127) : 3 / 4 / 2 / 4 / 2 joueurs par palier.
         const getBudgetColor = (budget) => {
-            if (budget >= 134.0) return 'text-fuchsia-400 bg-fuchsia-400/10 border-fuchsia-400/40 shadow-[0_0_10px_rgba(232,121,249,0.15)]';
+            if (budget >= 135.0) return 'text-fuchsia-400 bg-fuchsia-400/10 border-fuchsia-400/40 shadow-[0_0_10px_rgba(232,121,249,0.15)]';
             if (budget >= 128.0) return 'text-emerald-400 bg-emerald-400/10 border-emerald-400/30';
-            if (budget >= 120.0) return 'text-blue-400 bg-blue-400/10 border-blue-400/30';
-            if (budget >= 117.0) return 'text-slate-300 bg-slate-700/50 border-slate-600';
+            if (budget >= 122.0) return 'text-blue-400 bg-blue-400/10 border-blue-400/30';
+            if (budget >= 118.0) return 'text-slate-300 bg-slate-700/50 border-slate-600';
             return 'text-red-400 bg-red-500/10 border-red-500/30';
         };
 
@@ -253,25 +257,27 @@
             const [data, setData] = useState([]);
             const [hasUnreadNews, setHasUnreadNews] = useState(true);
 
-            // Classement Live trié par points décroissants
-            const classementData = [...rawData].sort((a, b) => b.points - a.points);
+            // Classement Live trié par points décroissants (égalité : rang officiel F1 Fantasy)
+            const classementData = [...rawData].sort((a, b) => (b.points - a.points) || (a.rang - b.rang));
 
             // Calcul du taux d'avancement des inscriptions
             const fullyRegisteredCount = rawData.filter(j => j.paypal && j.ligue).length;
             const progressPercent = Math.round((fullyRegisteredCount / rawData.length) * 100);
 
             useEffect(() => {
-                // --- ALGORITHME DE COTES v3 : SIMULATION MONTE-CARLO (recalibré Manche 19) ---
+                // --- ALGORITHME DE COTES v3 : SIMULATION MONTE-CARLO (recalibré Manche 20) ---
                 // On rejoue MODELE.simulations fois la fin de saison et on compte qui termine 1er.
                 // 3 facteurs, conformément au cahier des charges :
                 //  1. Points : avance actuelle + forme (moyenne par course, hors bonus des jetons déjà joués)
                 //  2. Budget : chaque M€ au-dessus de la moyenne de la ligue rapporte MODELE.poidsBudget pts par course
-                //  3. Boosters restants : chaque jeton en stock ajoute son gain moyen (VALEUR_BOOSTERS) et un peu d'aléa
+                //  3. Boosters restants : chaque jeton en stock ajoute son gain moyen (VALEUR_BOOSTERS) et un peu d'aléa.
+                //     Règle du jeu : 1 jeton max par week-end, donc seuls les N meilleurs jetons (N = courses restantes) sont crédités.
                 // L'expérience / le palmarès ne sont plus pris en compte.
 
                 const coursesRestantes = Math.max(0, COURSES_TOTALES - COURSES_DISPUTEES);
                 const TOUS_BOOSTERS = Object.keys(VALEUR_BOOSTERS);
                 const valeurJetons = (liste) => liste.reduce((s, b) => s + (VALEUR_BOOSTERS[b] || 0), 0);
+                const valeurJetonsJouables = (liste, n) => liste.map(b => VALEUR_BOOSTERS[b] || 0).sort((a, b) => b - a).slice(0, n).reduce((s, x) => s + x, 0);
                 const moyenne = (arr) => arr.reduce((s, x) => s + x, 0) / arr.length;
 
                 const leaderPoints = Math.max(...rawData.map(j => j.points));
@@ -285,7 +291,8 @@
                         ...j,
                         gap: leaderPoints - j.points,
                         boostersRestants: jetonsRestants.length,
-                        bonusBoosters: valeurJetons(jetonsRestants),
+                        jetonsJouables: Math.min(jetonsRestants.length, coursesRestantes),
+                        bonusBoosters: valeurJetonsJouables(jetonsRestants, coursesRestantes),
                         formeBrute
                     };
                 });
@@ -295,7 +302,7 @@
                         + MODELE.regression * (j.formeBrute - formeMoyenne)
                         + MODELE.poidsBudget * (j.budget - budgetMoyen);
                     j.projection = Math.round(j.points + coursesRestantes * j.moyenneAttendue + j.bonusBoosters);
-                    j.ecartType = Math.sqrt(coursesRestantes * MODELE.sigmaCourse * MODELE.sigmaCourse + j.boostersRestants * MODELE.sigmaBooster * MODELE.sigmaBooster);
+                    j.ecartType = Math.sqrt(coursesRestantes * MODELE.sigmaCourse * MODELE.sigmaCourse + j.jetonsJouables * MODELE.sigmaBooster * MODELE.sigmaBooster);
                 });
 
                 // 2. Simulation (générateur pseudo-aléatoire à graine fixe : résultats identiques à chaque visite)
@@ -369,7 +376,7 @@
 
                             {/* BOUTON RADIO PADDOCK AU CENTRE */}
                             <div className="absolute left-1/2 transform -translate-x-1/2">
-                                <button 
+                                <button
                                     onClick={() => { setActiveTab('drama'); setHasUnreadNews(false); }}
                                     className={`relative flex items-center gap-2 px-4 py-2 rounded-xl border transition-colors shadow-sm group
                                         ${activeTab === 'drama' ? 'bg-slate-800 border-slate-600' : 'bg-slate-900 border-slate-700 hover:bg-slate-800'}
@@ -377,7 +384,7 @@
                                 >
                                     <RadioIcon className={`w-5 h-5 ${hasUnreadNews ? 'text-red-500 animate-pulse' : (activeTab === 'drama' ? 'text-red-500' : 'text-slate-400 group-hover:text-slate-300')}`} />
                                     <span className={`font-bold text-sm hidden md:inline ${hasUnreadNews ? 'text-white' : 'text-slate-300'}`}>Radio Paddock</span>
-                                    
+
                                     {/* NOTIFICATION DOT */}
                                     {hasUnreadNews && (
                                         <span className="absolute -top-1.5 -right-1.5 flex h-3 w-3">
@@ -406,26 +413,27 @@
                     <div className="w-full bg-slate-900 border-b border-slate-800 py-3 px-4 sm:px-6 lg:px-8 flex flex-col items-center shadow-sm">
                         <div className="flex justify-between w-full max-w-3xl mb-1">
                             <span className="text-xs font-bold text-slate-500 uppercase tracking-widest">Saison 2026</span>
-                            <span className="text-xs font-bold text-emerald-400">Manche {MANCHE_ACTUELLE} / 24</span>
+                            <span className="text-xs font-bold text-emerald-400">Manche {MANCHE_ACTUELLE} / {COURSES_TOTALES}</span>
                         </div>
                         <div className="w-full max-w-3xl flex justify-between items-center relative mt-3 mb-2">
                             <div className="absolute left-0 top-1/2 -translate-y-1/2 w-full h-1 bg-slate-800 rounded-full z-0"></div>
                             {/* Remplissage vert progressif */}
-                            <div className="absolute left-0 top-1/2 -translate-y-1/2 h-1 bg-emerald-500 rounded-full z-0 transition-all duration-1000" style={{ width: `${(MANCHE_ACTUELLE/24)*100}%` }}></div>
-                            
-                            {[...Array(24)].map((_, i) => {
+                            <div className="absolute left-0 top-1/2 -translate-y-1/2 h-1 bg-emerald-500 rounded-full z-0 transition-all duration-1000" style={{ width: `${(MANCHE_ACTUELLE/COURSES_TOTALES)*100}%` }}></div>
+
+                            {[...Array(COURSES_TOTALES)].map((_, i) => {
                                 const round = i + 1;
+                                const course = calendar2026.find(r => r.round === round);
                                 const isCompleted = round <= MANCHE_ACTUELLE;
-                                const isHalfway = round === 13; // Trêve estivale : 11 courses sur 22 disputées
+                                const isHalfway = round === 11; // Trêve estivale : après la Hongrie (manche 11)
                                 const isCurrent = round === PROCHAINE_MANCHE; // prochain GP (auto depuis le calendrier)
                                 return (
                                     <div key={round} className="relative z-10 flex flex-col items-center group cursor-default">
-                                        <div className={`w-3 h-3 rounded-full border-2 transition-all duration-300 
+                                        <div className={`w-3 h-3 rounded-full border-2 transition-all duration-300
                                             ${isCompleted ? 'bg-emerald-500 border-emerald-500' : isCurrent ? 'bg-slate-900 border-emerald-400 animate-pulse' : 'bg-slate-900 border-slate-700'}`}>
                                         </div>
                                         {/* Tooltip au survol */}
                                         <div className="absolute -bottom-8 opacity-0 group-hover:opacity-100 transition-opacity bg-slate-800 text-[10px] px-2 py-1 rounded whitespace-nowrap z-50 pointer-events-none">
-                                            Manche {round}{calendar2026[i] ? ` · ${calendar2026[i].country}` : ''}
+                                            Manche {round}{course ? ` · ${course.country}` : ''}
                                         </div>
                                         {/* Marqueur de Mi-Saison */}
                                         {isHalfway && (
@@ -457,17 +465,17 @@
 
                     {/* MAIN LAYOUT */}
                     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 grid grid-cols-1 lg:grid-cols-12 gap-8">
-                        
+
                         {/* SIDEBAR NAVIGATION */}
                         <aside className="lg:col-span-3 space-y-2">
                             {navItems.map(item => {
                                 const isSpecial = item.id === 'inscription';
                                 const isActive = activeTab === item.id;
-                                
-                                let btnClass = isActive 
+
+                                let btnClass = isActive
                                     ? (isSpecial ? 'bg-blue-600 border border-blue-500 text-white shadow-md shadow-blue-500/20' : 'bg-slate-800 border border-slate-700 text-white shadow-md')
                                     : (isSpecial ? 'bg-blue-900/20 border border-blue-800/50 text-blue-400 hover:bg-blue-800/40 hover:text-blue-300' : 'text-slate-400 hover:bg-slate-900 hover:text-slate-200 border border-transparent');
-                                    
+
                                 // MISE EN VALEUR DE L'ONGLET CLASSEMENT
                                 if (item.id === 'classement') {
                                     btnClass = isActive
@@ -491,9 +499,9 @@
 
                             {/* LIEN CACHÉ POUR LES PROS (EASTER EGG) */}
                             <div className="pt-12 hidden lg:block">
-                                <a 
-                                    href="https://f1fantasytools.com/budget-builder" 
-                                    target="_blank" 
+                                <a
+                                    href="https://f1fantasytools.com/budget-builder"
+                                    target="_blank"
                                     rel="noopener noreferrer"
                                     className="flex items-center justify-between px-4 py-2 mt-4 rounded-lg text-slate-700 hover:text-slate-300 hover:bg-slate-900/60 transition-all duration-500 text-[10px] uppercase font-black tracking-widest group border border-transparent hover:border-slate-800"
                                     title="Outil secret : Simulateur de budget et compositions"
@@ -520,11 +528,11 @@
                                     {/* LÉGENDE DES BUDGETS */}
                                     <div className="flex flex-wrap items-center gap-3 text-xs font-mono bg-slate-900 p-3 rounded-xl border border-slate-800 w-fit shadow-md">
                                         <span className="text-slate-400 font-bold uppercase tracking-wider mr-2"><DollarSignIcon className="inline w-4 h-4 mr-1"/>Budgets :</span>
-                                        <span className="px-2 py-0.5 rounded border text-fuchsia-400 bg-fuchsia-400/10 border-fuchsia-400/40">≥ 134 M€ (Coffre-fort)</span>
+                                        <span className="px-2 py-0.5 rounded border text-fuchsia-400 bg-fuchsia-400/10 border-fuchsia-400/40">≥ 135 M€ (Coffre-fort)</span>
                                         <span className="px-2 py-0.5 rounded border text-emerald-400 bg-emerald-400/10 border-emerald-400/30">≥ 128 M€ (Élite)</span>
-                                        <span className="px-2 py-0.5 rounded border text-blue-400 bg-blue-400/10 border-blue-400/30">≥ 120 M€ (Confortable)</span>
-                                        <span className="px-2 py-0.5 rounded border text-slate-300 bg-slate-700/50 border-slate-600">≥ 117 M€ (Moyenne)</span>
-                                        <span className="px-2 py-0.5 rounded border text-red-400 bg-red-500/10 border-red-500/30">&lt; 117 M€ (À sec)</span>
+                                        <span className="px-2 py-0.5 rounded border text-blue-400 bg-blue-400/10 border-blue-400/30">≥ 122 M€ (Confortable)</span>
+                                        <span className="px-2 py-0.5 rounded border text-slate-300 bg-slate-700/50 border-slate-600">≥ 118 M€ (Moyenne)</span>
+                                        <span className="px-2 py-0.5 rounded border text-red-400 bg-red-500/10 border-red-500/30">&lt; 118 M€ (À sec)</span>
                                     </div>
 
                                     <div className="bg-slate-900 border border-slate-800 rounded-2xl overflow-hidden shadow-xl">
@@ -543,7 +551,7 @@
                                                     {classementData.map((joueur, index) => {
                                                         // Détermination du budget le plus élevé
                                                         const maxBudget = Math.max(...classementData.map(j => j.budget));
-                                                        
+
                                                         // Détermination des gains prévisionnels
                                                         let projectedPrize = null;
                                                         let prizeColor = "";
@@ -554,8 +562,8 @@
                                                             halfSeasonPrize = "🔒 +30€ (Mi-Saison)";
                                                         }
 
-                                                        if (index === 0) { 
-                                                            projectedPrize = "+165€ (1er)"; 
+                                                        if (index === 0) {
+                                                            projectedPrize = "+165€ (1er)";
                                                             prizeColor = "bg-yellow-400/20 text-yellow-400 border-yellow-400/30";
                                                         }
                                                         else if (index === 1) { projectedPrize = "+90€ (2ème)"; prizeColor = "bg-slate-300/20 text-slate-300 border-slate-300/30"; }
@@ -593,7 +601,7 @@
                                                                             <div className="flex flex-col">
                                                                                 <span className="font-bold text-white text-base">{joueur.nom}</span>
                                                                                 <span className="text-xs text-slate-500 font-mono mt-1">&gt; {joueur.surnom}</span>
-                                                                                
+
                                                                                 {/* Gains Prévisionnels */}
                                                                                 {(projectedPrize || budgetPrize || halfSeasonPrize) && (
                                                                                     <div className="flex flex-wrap gap-2 mt-2">
@@ -713,7 +721,7 @@
                                         </div>
                                         <div className="bg-slate-900 border border-slate-800 rounded-xl p-4">
                                             <div className="flex items-center gap-2 mb-2 text-fuchsia-400"><ZapIcon className="w-4 h-4" /><span className="text-xs font-black uppercase tracking-wider">3. Boosters restants</span></div>
-                                            <p className="text-xs text-slate-400 leading-relaxed">Gain moyen crédité par jeton en stock : Limitless +{VALEUR_BOOSTERS.Limitless}, 3X +{VALEUR_BOOSTERS['3X']}, Wildcard et Final Fix +{VALEUR_BOOSTERS.Wildcard}, No Negative et Autopilot +{VALEUR_BOOSTERS.NoNegative}.</p>
+                                            <p className="text-xs text-slate-400 leading-relaxed">Gain moyen crédité par jeton en stock, dans la limite d'un jeton par course restante (1 jeton max par week-end) : Limitless +{VALEUR_BOOSTERS.Limitless}, 3X +{VALEUR_BOOSTERS['3X']}, Wildcard et Final Fix +{VALEUR_BOOSTERS.Wildcard}, No Negative et Autopilot +{VALEUR_BOOSTERS.NoNegative}.</p>
                                         </div>
                                     </div>
 
@@ -823,7 +831,7 @@
                                     <div className="flex justify-between items-end">
                                         <div>
                                             <h2 className="text-2xl font-black text-white uppercase tracking-tight">Calendrier Officiel 2026</h2>
-                                            <p className="text-slate-400 text-sm">Les 24 manches du championnat. Suivi des manches terminées et des annulations de la FIA.</p>
+                                            <p className="text-slate-400 text-sm">Les {COURSES_TOTALES} manches du championnat. L'Arabie Saoudite est annulée, le GP de Bahreïn s'est couru à Sepang (Malaisie). Suivi des manches terminées.</p>
                                         </div>
                                     </div>
 
@@ -832,7 +840,7 @@
                                             const isPast = race.status === 'past';
                                             const isCanceled = race.status === 'canceled';
                                             const isNext = race.round === PROCHAINE_MANCHE;
-                                            
+
                                             // Styles dynamiques selon le statut
                                             let bgClass = 'bg-slate-900 border-slate-800 hover:border-slate-600';
                                             if (isNext) {
@@ -846,11 +854,11 @@
                                             }
 
                                             return (
-                                                <div key={race.round} className={`rounded-2xl p-6 relative overflow-hidden transition-all duration-300 border ${bgClass}`}>
-                                                    
+                                                <div key={race.round || race.country} className={`rounded-2xl p-6 relative overflow-hidden transition-all duration-300 border ${bgClass}`}>
+
                                                     <div className="flex justify-between items-start mb-4 relative z-10">
-                                                        <span className={`text-xs font-bold uppercase tracking-widest whitespace-nowrap shrink-0 ${isCanceled ? 'text-red-500/70' : 'text-slate-500'}`}>Manche {race.round}</span>
-                                                        
+                                                        <span className={`text-xs font-bold uppercase tracking-widest whitespace-nowrap shrink-0 ${isCanceled ? 'text-red-500/70' : 'text-slate-500'}`}>{race.round ? `Manche ${race.round}` : 'Hors championnat'}</span>
+
                                                         {isPast && (
                                                             <span className="flex items-center gap-1 text-[10px] font-black uppercase tracking-wider bg-slate-800 text-slate-400 px-2 py-1 rounded">
                                                                 <CheckCircleIcon className="w-3 h-3" /> Terminé
@@ -876,10 +884,10 @@
                                                             </div>
                                                         )}
                                                     </div>
-                                                    
+
                                                     <h3 className={`text-2xl font-black mb-1 relative z-10 ${isCanceled ? 'text-red-400 line-through decoration-red-500/50' : 'text-white'}`}>{race.country}</h3>
                                                     <p className={`text-[10px] uppercase tracking-wider mb-6 h-8 line-clamp-2 leading-snug relative z-10 ${isCanceled ? 'text-red-400/50' : 'text-slate-400'}`}>{race.name}</p>
-                                                    
+
                                                     <div className={`flex items-center gap-2 p-3 rounded-xl border relative z-10 ${isCanceled ? 'bg-red-950/40 border-red-900/30 text-red-400/70' : 'bg-slate-950/50 border-slate-800/50 text-slate-300'}`}>
                                                         <CalendarIcon className={`w-4 h-4 ${isCanceled ? 'text-red-500/50' : isPast ? 'text-slate-500' : 'text-emerald-400'}`} />
                                                         <span className="text-sm font-bold">{race.date}</span>
@@ -918,7 +926,7 @@
                                             <p className="text-slate-300 text-sm mb-3">Multiplie par 3 les points d'un pilote pour tout le week-end (tandis que votre boost 2X habituel s'applique à un autre pilote).</p>
                                             <h4 className="text-fuchsia-400 text-xs font-bold uppercase mb-2">Quand l'utiliser ?</h4>
                                             <ul className="list-disc list-inside text-sm text-slate-400 space-y-1">
-                                                <li><strong className="text-slate-200">Week-ends Sprint :</strong> (ex: Zandvoort, Singapour) car il y a 3 événements de score (Sprint, Qualif, Course).</li>
+                                                <li><strong className="text-slate-200">Week-ends Sprint :</strong> (ex: Zandvoort, Singapour, dernier Sprint de la saison) car il y a 3 événements de score (Sprint, Qualif, Course).</li>
                                                 <li><strong className="text-slate-200">Pénalité moteur :</strong> Si un top pilote part du fond de la grille, il rapportera d'énormes points de dépassement (ex: Verstappen au Brésil).</li>
                                             </ul>
                                         </div>
@@ -1046,7 +1054,7 @@
                                             </p>
                                         </div>
                                     </div>
-                                    
+
                                     <div className="flex justify-center mt-8">
                                         <button onClick={() => setActiveTab('classement')} className="bg-blue-600 hover:bg-blue-500 text-white font-bold py-3 px-8 rounded-xl shadow-lg shadow-blue-500/20 transition-all hover:-translate-y-1">
                                             J'ai compris, voir le Classement Live
@@ -1097,7 +1105,7 @@
                                                 <div className="flex justify-between"><span>Pas de temps*</span> <span className="font-bold text-red-400">-5 pts</span></div>
                                             </div>
                                             <p className="text-[10px] text-slate-500 italic">*Pénalité pour les pilotes qui ne marquent pas de temps en Q1 (inclus inactifs).</p>
-                                            
+
                                             <h4 className="text-white font-bold mt-4 mb-2 text-sm">Constructeurs</h4>
                                             <div className="space-y-1 text-sm text-slate-300">
                                                 <div className="flex justify-between"><span>Aucun pilote en Q2</span> <span className="text-red-400">-1 pt</span></div>
@@ -1236,13 +1244,13 @@
                                                 <div className={`absolute -left-[31px] top-1 w-3 h-3 rounded-full border-2 border-slate-950 transition-transform group-hover:scale-125
                                                     ${news.type === 'drama' ? 'bg-red-500' : news.type === 'exploit' ? 'bg-emerald-500' : news.type === 'rookie' ? 'bg-blue-500' : 'bg-yellow-500'}
                                                 `}></div>
-                                                
+
                                                 <div className="bg-slate-900 border border-slate-800 rounded-xl p-4 shadow-sm hover:border-slate-700 transition-colors">
                                                     <div className="flex items-center gap-2 mb-2">
                                                         <span className="text-xs font-bold text-slate-500">{news.time}</span>
                                                         <span className={`text-[10px] uppercase font-black px-2 py-0.5 rounded
-                                                            ${news.type === 'drama' ? 'bg-red-500/10 text-red-500' : 
-                                                            news.type === 'exploit' ? 'bg-emerald-500/10 text-emerald-400' : 
+                                                            ${news.type === 'drama' ? 'bg-red-500/10 text-red-500' :
+                                                            news.type === 'exploit' ? 'bg-emerald-500/10 text-emerald-400' :
                                                             news.type === 'rookie' ? 'bg-blue-500/10 text-blue-400' :
                                                             'bg-yellow-500/10 text-yellow-400'}
                                                         `}>
@@ -1265,7 +1273,7 @@
                                             <h2 className="text-2xl font-black text-white uppercase tracking-tight">Trésorerie & Gains</h2>
                                             <p className="text-slate-400 text-sm">Contrôle technique des paiements. Grille complète : <span className="text-white font-bold">{rawData.length} joueurs inscrits</span>.</p>
                                         </div>
-                                        
+
                                         {/* JAUGE DE PROGRESSION INSCRIPTIONS */}
                                         <div className="bg-slate-900 border border-slate-800 rounded-xl p-4 w-full md:w-72 shadow-lg">
                                             <div className="flex justify-between text-xs font-bold text-slate-400 mb-2 uppercase tracking-wider">
@@ -1337,7 +1345,7 @@
                                                 ))}
                                             </div>
                                         </div>
-                                        
+
                                         {/* JOUEURS EN ATTENTE (Si existant) */}
                                         {data.filter(j => !j.paypal || !j.ligue).length > 0 && (
                                             <div>
